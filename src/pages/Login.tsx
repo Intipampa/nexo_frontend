@@ -7,7 +7,7 @@ const Login = () => {
       <h2>Iniciar Sesión</h2>
       <LoginForm />
       
-      <Link to="/usuarios">Ver usuarios</Link>
+      <Link to="/inicio">ir a inicio</Link>
     </div>
   );
 };

@@ -24,8 +24,8 @@ const RegistroForm = () => {
     const fetchData = async () => {
       try {
         const [resPaises, resGeneros] = await Promise.all([
-          API.get('/utils/paises'),
-          API.get('/utils/generos'),
+          API.get('/paises'),
+          API.get('/generos'),
         ]);
         setPaises(resPaises.data);
         setGeneros(resGeneros.data);
