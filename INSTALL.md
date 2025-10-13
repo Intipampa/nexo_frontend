@@ -41,4 +41,4 @@ VITE v... ready in ... ms
 ➜ Local: http://localhost:5174/
 ```
 Abre esa dirección en tu navegador para ver la aplicación.
-**Importante:** El número de puerto (**5174** en el ejemplo) puede variar (por ejemplo, 5173, 5175, etc.) si el puerto predeterminado ya está ocupado en tu sistema. Abre la dirección "Local" que te muestre la terminal en tu navegador.
+>**Importante:** El número de puerto (**5174** en el ejemplo) puede variar (por ejemplo, 5173, 5175, etc.) si el puerto predeterminado ya está ocupado en tu sistema. Abre la dirección "Local" que te muestre la terminal en tu navegador.
