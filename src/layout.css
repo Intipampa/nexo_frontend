@@ -1,0 +1,29 @@
+/* Estilo del contenedor principal para forzar Flexbox horizontal y pantalla completa */
+.main-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f3f4f6; /* Coincide con bg-gray-100 */
+}
+
+/* Estilo para la barra lateral: ancho fijo y sombra */
+.sidebar-fixed {
+    width: 16rem; /* Equivalente a w-64 */
+    flex-shrink: 0;
+    background-color: white;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para el contenedor de contenido: ocupa el resto del espacio y usa Flexbox vertical */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Equivalente a flex-1 */
+}
+
+/* Estilo para el área de contenido (main): desplazable */
+.main-content {
+    flex-grow: 1;
+    padding: 1.5rem; /* Equivalente a p-6 */
+    overflow-y: auto;
+}

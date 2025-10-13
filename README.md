@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# 🌐 nexo_frontend: Aplicación Web de la Biblioteca
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este directorio contiene la aplicación cliente (Frontend) del proyecto, desarrollada como una **Single Page Application (SPA)** reactiva y moderna.
 
-Currently, two official plugins are available:
+## 🚀 1. Stack Tecnológico
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Componente | Tecnología | Propósito |
+| :--- | :--- | :--- |
+| **Framework** | React + TypeScript | Construcción de la interfaz de usuario con tipado estricto. |
+| **Bundler** | Vite | Herramienta de construcción rápida para desarrollo y producción. |
+| **Estilos** | Tailwind CSS | Framework CSS utilitario y totalmente responsivo. |
+| **Rutas** | `react-router-dom` | Manejo de la navegación entre páginas (`/login`, `/registro`, `/inicio`). |
+| **Llamadas API**| Axios (Configurado) | Cliente HTTP para comunicarse con `nexo_backend`. |
 
-## React Compiler
+## 🛠️ 2. Configuración y Ejecución
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Para poner en marcha la interfaz de usuario, sigue la guía de instalación detallada:
 
-## Expanding the ESLint configuration
+👉 **[Guía de Instalación y Configuración de Frontend (INSTALL.md)](./INSTALL.md)**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧠 3. Estructura y Componentes Clave
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+El frontend está estructurado en módulos claros para facilitar la localización y el mantenimiento:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Directorio | Propósito | Archivos Clave |
+| :--- | :--- | :--- |
+| `src/pages/` | Define las vistas principales de la aplicación. | `Inicio.tsx`, `Login.tsx`, `Registro.tsx` |
+| `src/components/` | Componentes reusables de la UI y lógica específica. | `LoginForm.tsx`, `Sidebar.tsx`, `LibrosTable.tsx`, `UsuariosTable.tsx` |
+| `src/api/` | Lógica de comunicación con el Backend. | `api.ts` (Configuración de Axios e interceptores). |
+| `src/assets/` | Archivos estáticos como imágenes o fuentes. | - |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🔑 4. Funcionalidades Implementadas
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+La aplicación se centra en la gestión y el flujo de autenticación:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* **Autenticación:** Flujo completo de **Registro** y **Login**, manejando tokens JWT.
+* **Rutas Privadas:** Protección de la ruta `/inicio` (solo accesible si el usuario está autenticado).
+* **Dashboard (`/inicio`):** Permite navegar entre la **Bandeja de Libros** y la **Bandeja de Usuarios**
+* **Gestión de Libros:** Muestra la lista de libros y permite el acceso a las funciones **CRUD** (Crear, Leer, Actualizar, Eliminar) a través de `LibrosTable.tsx`.
