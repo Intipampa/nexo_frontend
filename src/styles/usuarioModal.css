@@ -1,0 +1,51 @@
+/* Fondo oscuro semitransparente */
+.modal-overlay {
+  position: fixed; /* se coloca sobre todo */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); /* oscurece el fondo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* se asegura de estar sobre todo */
+  backdrop-filter: blur(3px); /* opcional: desenfoque elegante */
+}
+
+/* Contenedor principal del modal */
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+/* Animación para una entrada suave */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* El botón de cerrar cambia al pasar el cursor */
+.modal-close {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: #111;
+}
