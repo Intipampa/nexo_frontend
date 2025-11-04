@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import API from '../api/api';
 import { useNavigate, Link } from 'react-router-dom';
-import './LoginForm.css';
+import '../styles/LoginForm.css';
 
 const LoginForm = () => {
   const navigate = useNavigate();
@@ -24,34 +24,50 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <h2>Iniciar Sesión</h2>
+    <div className="login-page">
+      <div className="login-overlay">
+        <div className="login-card">
+          <h2 className="login-title">Iniciar Sesión</h2>
 
-        {mensaje && <p className="login-message">{mensaje}</p>}
+          {mensaje && <p className="login-message">{mensaje}</p>}
 
-        <form onSubmit={handleSubmit}>
-          <input
-            name="correo"
-            type="email"
-            placeholder="Correo electrónico"
-            onChange={handleChange}
-            required
-          />
-          <input
-            name="password"
-            type="password"
-            placeholder="Contraseña"
-            onChange={handleChange}
-            required
-          />
-          <button type="submit">Entrar</button>
-        </form>
+          <form onSubmit={handleSubmit} className="login-form">
+            <div className="form-group">
+              <label htmlFor="correo" className="login-label">Correo electrónico</label>
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                placeholder="Ej: usuario@correo.com"
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-        <p className="login-footer">
-          ¿No tienes cuenta?
-          <Link to="/registro"> Crear cuenta</Link>
-        </p>
+            <div className="form-group">
+              <label htmlFor="password" className="login-label">Contraseña</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Ingresa tu contraseña"
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <button type="submit" className="login-button">
+              Entrar
+            </button>
+          </form>
+
+          <p className="login-footer">
+            ¿No tienes cuenta?
+            <Link to="/registro" className="login-link">
+              Crear cuenta
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,152 @@
+/* ===== Fondo general ===== */
+.registro-page {
+  background-image: url('../images/fondo-claro.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Capa translúcida ===== */
+.registro-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* ===== Tarjeta estilo Glass ===== */
+.registro-card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  width: 90%;
+  max-width: 950px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  color: #222;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* ===== Animación suave ===== */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== Título ===== */
+.registro-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 1.2rem;
+}
+
+/* ===== Formulario ===== */
+.registro-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem 1.2rem; /* filas más compactas, columnas equilibradas */
+  margin-bottom: 1rem;
+}
+
+/* ===== Campos ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.registro-label {
+  font-size: 0.9rem;
+  color: #222;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.registro-form input,
+.registro-form select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.registro-form input:focus,
+.registro-form select:focus {
+  border-color: #3b82f6;
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== Botón ===== */
+.registro-button {
+  grid-column: span 3;
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+  margin-top: 0.8rem;
+}
+
+.registro-button:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: scale(1.02);
+}
+
+/* ===== Footer ===== */
+.registro-footer {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.registro-link {
+  color: #2563eb;
+  margin-left: 5px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.registro-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsividad ===== */
+@media (max-width: 1024px) {
+  .registro-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .registro-form {
+    grid-template-columns: 1fr;
+  }
+}
